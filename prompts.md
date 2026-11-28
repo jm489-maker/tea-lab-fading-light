@@ -40,3 +40,16 @@ Every prompt given to an AI tool for this project, in order, word for word.
 
 - **What changed:** Rewrote demo-narration.md to follow the video's timeline and explain what the sensor and the Fading Light code are doing at each moment.
 - **Commit message:** Rewrite demo narration to match the video and the code
+
+## 4
+
+- **Date:** 2026-11-27
+- **Tool:** Claude Code
+- **Prompt:**
+
+  ```
+  Could you rephrase the term whole frames black out to something that is um, somebody can understand? Everything else looks really good in that script. Just that part is a little hard to understand. just update the script for us.
+  ```
+
+- **What changed:** Replaced "Whole frames black out" in demo-narration.md with plainer wording.
+- **Commit message:** Use plainer wording for the blackout line in the narration
