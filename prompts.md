@@ -105,3 +105,16 @@ Every prompt given to an AI tool for this project, in order, word for word.
 
 - **What changed:** No project files changed; answered a question about muting a video's original sound in Adobe Express.
 - **Commit message:** Log prompt 8 (Adobe Express audio question)
+
+## 9
+
+- **Date:** 2026-11-27
+- **Tool:** Claude Code
+- **Prompt:**
+
+  ```
+  I think we need to work on the script a little bit more. I would like the beginning to be, this is T-Lab fading light code. Up close, it glitches. The nearer you get, the more it glitches. The Arduino microcontroller is connected to a time-of-flight sensor. The time-of-flight sensor fires an invisible infrared pulse and times how long it takes to bounce back. That tells the Arduino how far away I am, about 25 times a second. As I back away, the light returns slowly. The further I go, the steadier the light is. Now I walk back toward the sensor. The light begins to get brighter. But the closer I get, the light now begins to glitch. Pixels drop out, random colors spark. Sometimes the whole sign blinks off for a split second before it glitches.
+  ```
+
+- **What changed:** Rewrote the narration in demo-narration.md (kept on this computer only, not in git) with the new wording.
+- **Commit message:** Log prompt 9 (narration rewrite)
