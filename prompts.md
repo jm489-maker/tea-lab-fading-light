@@ -27,3 +27,16 @@ Every prompt given to an AI tool for this project, in order, word for word.
 
 - **What changed:** Added demo-narration.md, a 45 second read-aloud script for the Fading Light demo.
 - **Commit message:** Add 45 second demo narration script
+
+## 3
+
+- **Date:** 2026-11-27
+- **Tool:** Claude Code
+- **Prompt:**
+
+  ```
+  I think we need to go over this script a little bit and what the code is actually doing. So I'm gonna paste in here what I created with Claude Chat. I don't think that it describes everything perfectly, and I think that you understand more how the code actually works. Let me tell you what's happening in the video. In the video, I start standing next to the laptop. Nothing is triggered. No lights turn on. As I get close, I waver my body a little bit over the time of flight sensor. And then the LED lights start sparkling or glitching, if you will. There's no steady stream of color. It's just a glitch because I'm so close to the time of flight sensor. So I start to back away. As I back away, you get a steadier but not so bright stream. The further away I am, the lights give a steady stream of brightness. So now I'm backed away a significant amount from the lights, and then I slowly start to approach them. As I start to approach them, you will see them turn dark or turn off, if you will. And then when I hover over them, they start to glitch. Could you write a script that demonstrates using some of our technology knowledge and our coding knowledge to describe this 46-second video?
+  ```
+
+- **What changed:** Rewrote demo-narration.md to follow the video's timeline and explain what the sensor and the Fading Light code are doing at each moment.
+- **Commit message:** Rewrite demo narration to match the video and the code
