@@ -92,3 +92,16 @@ Every prompt given to an AI tool for this project, in order, word for word.
 
 - **What changed:** Took demo-narration.md out of the unpushed commits and added it to .gitignore, so it stays only on this computer.
 - **Commit message:** Keep the demo narration script out of the repository
+
+## 8
+
+- **Date:** 2026-11-27
+- **Tool:** Claude Code
+- **Prompt:**
+
+  ```
+  do you know how i block the original sound of the video on adobe express?
+  ```
+
+- **What changed:** No project files changed; answered a question about muting a video's original sound in Adobe Express.
+- **Commit message:** Log prompt 8 (Adobe Express audio question)
