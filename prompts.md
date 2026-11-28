@@ -79,3 +79,16 @@ Every prompt given to an AI tool for this project, in order, word for word.
 
 - **What changed:** Rewrote demo-narration.md in the new order: title and glitch first, then the sensor, then backing away, then walking back in.
 - **Commit message:** Reorder the demo narration
+
+## 7
+
+- **Date:** 2026-11-27
+- **Tool:** Claude Code
+- **Prompt:**
+
+  ```
+  You also don't need to push this, this script to GitHub.
+  ```
+
+- **What changed:** Took demo-narration.md out of the unpushed commits and added it to .gitignore, so it stays only on this computer.
+- **Commit message:** Keep the demo narration script out of the repository
