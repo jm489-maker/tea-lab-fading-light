@@ -118,3 +118,16 @@ Every prompt given to an AI tool for this project, in order, word for word.
 
 - **What changed:** Rewrote the narration in demo-narration.md (kept on this computer only, not in git) with the new wording.
 - **Commit message:** Log prompt 9 (narration rewrite)
+
+## 10
+
+- **Date:** 2026-11-27
+- **Tool:** Claude Code
+- **Prompt:**
+
+  ```
+  Keep my wording
+  ```
+
+- **What changed:** No changes; the narration keeps the owner's wording.
+- **Commit message:** Log prompt 10 (keep narration wording)
