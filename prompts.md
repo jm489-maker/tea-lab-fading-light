@@ -66,3 +66,16 @@ Every prompt given to an AI tool for this project, in order, word for word.
 
 - **What changed:** Deleted the line "Coming close is easy to punish. Leaving is slow to forgive." from demo-narration.md.
 - **Commit message:** Remove the punish and forgive line from the narration
+
+## 6
+
+- **Date:** 2026-11-27
+- **Tool:** Claude Code
+- **Prompt:**
+
+  ```
+  I'd like to update the narration so that we start it with this is T-Lab fading light. Up close, it glitches. The nearer you get, the less light you get. That's the beginning of it. Then we go into the description of the sensor. We don't have to say sensor twice. We can just say something like the Arduino microcontroller is connected to a time of flight sensor. And I'm wondering, and this is a question for you, is it important to say it fires an invisible infrared pulse? Actually, I do think so. Okay, so we'll keep that. So then after we say the thing about the Arduino microcontroller, we say it fires an invisible infrared pulse and times how long it takes to bounce back. That tells the Arduino how far away I am. And then we can say about 25 times a second. And then we go into the next part. We go into, as I back away, the light returns. But it returns slowly. The further I go, the brighter and steadier it is. Past 1 meter, it glows at full strength. Now I walk back toward the sensor. The light fades fast. The steady glow is gone. Pixels drop out. Random colors spark. Sometimes the whole sign blinks off for a split second. I want you to rewrite it in that order.
+  ```
+
+- **What changed:** Rewrote demo-narration.md in the new order: title and glitch first, then the sensor, then backing away, then walking back in.
+- **Commit message:** Reorder the demo narration
