@@ -53,3 +53,16 @@ Every prompt given to an AI tool for this project, in order, word for word.
 
 - **What changed:** Replaced "Whole frames black out" in demo-narration.md with plainer wording.
 - **Commit message:** Use plainer wording for the blackout line in the narration
+
+## 5
+
+- **Date:** 2026-11-27
+- **Tool:** Claude Code
+- **Prompt:**
+
+  ```
+  I don't really like what you said about now I walk back in, the light fades fast. I don't like this part. Coming close is easy to punish, leaving is slow to forgive. Can you get rid of that? The now I walk back in, the light fades fast is fine, but the coming close is easy to punish, leaving is slow to forgive. I would like to delete that, please.
+  ```
+
+- **What changed:** Deleted the line "Coming close is easy to punish. Leaving is slow to forgive." from demo-narration.md.
+- **Commit message:** Remove the punish and forgive line from the narration
