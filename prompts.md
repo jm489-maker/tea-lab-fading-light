@@ -353,3 +353,16 @@ Every prompt given to an AI tool for this project, in order, word for word.
 
 - **What changed:** No files changed; reviewed the original sketch with Lucia to explain why only some LEDs light up.
 - **Commit message:** Log prompt 12 (review of the original sketch)
+
+## 13
+
+- **Date:** 2026-11-28
+- **Tool:** Claude Code
+- **Prompt:**
+
+  ```
+  Could you please share with me the fixed code? I'm going to try it. I just rewired and only a few lights are lighting up. So I don't know, it might be something to do with my rewiring.
+  ```
+
+- **What changed:** No files changed; shared the fixed presence_chase sketch and steps for checking the rewiring.
+- **Commit message:** Log prompt 13 (share fixed sketch)
