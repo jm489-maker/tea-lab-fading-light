@@ -131,3 +131,16 @@ Every prompt given to an AI tool for this project, in order, word for word.
 
 - **What changed:** No changes; the narration keeps the owner's wording.
 - **Commit message:** Log prompt 10 (keep narration wording)
+
+## 11
+
+- **Date:** 2026-11-28
+- **Tool:** Claude Code
+- **Prompt:**
+
+  ```
+  Hey Claude, so I rewired the original code, but only some of my lights are lighting up. And I was wondering if you could look over my code. I actually have two codes. I have one I did with Lucia, and I think you updated it. Maybe you can look at this code and tell me if I can run it.
+  ```
+
+- **What changed:** No files changed; checked the connected board and the sketches in the repo to troubleshoot why only some LEDs light up.
+- **Commit message:** Log prompt 11 (only some LEDs lighting up)
