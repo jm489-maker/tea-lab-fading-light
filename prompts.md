@@ -144,3 +144,212 @@ Every prompt given to an AI tool for this project, in order, word for word.
 
 - **What changed:** No files changed; checked the connected board and the sketches in the repo to troubleshoot why only some LEDs light up.
 - **Commit message:** Log prompt 11 (only some LEDs lighting up)
+
+## 12
+
+- **Date:** 2026-11-28
+- **Tool:** Claude Code
+- **Prompt:** (pasted code, sent while prompt 11 was being answered)
+
+  ```
+  //notes from Lucia this is how our code is working; No interaction - not seeing any pixels light up
+  //When a person is ensed a pixel chase will begin and finish to 80 pixels
+  //Animation remains fully lit for ten seconds 
+  //Debounce- shouldnt flicker and reset
+  //After ten seconds possibility of a reset
+  
+  
+  
+  // A basic everyday NeoPixel strip test program.
+  
+  // NEOPIXEL BEST PRACTICES for most reliable operation:
+  // - Add 1000 uF CAPACITOR between NeoPixel strip's + and - connections.
+  // - MINIMIZE WIRING LENGTH between microcontroller board and first pixel.
+  // - NeoPixel strip's DATA-IN should pass through a 300-500 OHM RESISTOR.
+  // - AVOID connecting NeoPixels on a LIVE CIRCUIT. If you must, ALWAYS
+  //   connect GROUND (-) first, then +, then data.
+  // - When using a 3.3V microcontroller with a 5V-powered NeoPixel strip,
+  //   a LOGIC-LEVEL CONVERTER on the data line is STRONGLY RECOMMENDED.
+  // (Skipping these may work OK on your workbench but can fail in the field)
+  
+  #include <Adafruit_NeoPixel.h>
+  #ifdef __AVR__
+  #include <avr/power.h>  // Required for 16 MHz Adafruit Trinket
+  #endif
+  
+  // Which pin on the Arduino is connected to the NeoPixels?
+  // On a Trinket or Gemma we suggest changing this to 1:
+  #define LED_PIN 6
+  
+  // How many NeoPixels are attached to the Arduino?
+  #define LED_COUNT 60 //this is what truly determines the amount of pixels used
+                        //110 changed to 80 for entire strip to work
+  
+  // Declare our NeoPixel strip object:
+  Adafruit_NeoPixel strip(LED_COUNT, LED_PIN, NEO_GRB + NEO_KHZ800);
+  // Argument 1 = Number of pixels in NeoPixel strip
+  // Argument 2 = Arduino pin number (most are valid)
+  // Argument 3 = Pixel type flags, add together as needed:
+  //   NEO_KHZ800  800 KHz bitstream (most NeoPixel products w/WS2812 LEDs)
+  //   NEO_KHZ400  400 KHz (classic 'v1' (not v2) FLORA pixels, WS2811 drivers)
+  //   NEO_GRB     Pixels are wired for GRB bitstream (most NeoPixel products)
+  //   NEO_RGB     Pixels are wired for RGB bitstream (v1 FLORA pixels, not v2)
+  //   NEO_RGBW    Pixels are wired for RGBW bitstream (NeoPixel RGBW products)
+  
+  
+  // setup() function -- runs once at startup --------------------------------
+  #include "Adafruit_VL53L0X.h"
+  
+  Adafruit_VL53L0X lox = Adafruit_VL53L0X();
+  
+  // These variables need to be at the TOP of your file (global variables)
+  // so they remember their values between loop() calls
+  unsigned long lastTheaterUpdate = 0;
+  int tcr_a = 0;   // counts the 30 repeats
+  int tcr_b = 0;   // counts 0 to 2 (the 3 offset positions)
+  int firstPixelHue = 0;
+  
+  
+  
+  
+  
+  
+  void setup() {
+  
+  
+    Serial.begin(115200);
+  
+    // wait until serial port opens for native USB devices
+    while (!Serial) {
+      delay(1);
+    }
+  
+    Serial.println("Adafruit VL53L0X test");
+    if (!lox.begin()) {
+      Serial.println(F("Failed to boot VL53L0X"));
+      while (1)
+        ;
+    }
+    // power
+    Serial.println(F("VL53L0X API Simple Ranging example\n\n"));
+  
+    // These lines are specifically to support the Adafruit Trinket 5V 16 MHz.
+    // Any other board, you can remove this part (but no harm leaving it):
+  #if defined(__AVR_ATtiny85__) && (F_CPU == 16000000)
+    clock_prescale_set(clock_div_1);
+  #endif
+    // END of Trinket-specific code.
+  
+    strip.begin();            // INITIALIZE NeoPixel strip object (REQUIRED)
+    strip.show();             // Turn OFF all pixels ASAP
+    strip.setBrightness(60);  // Set BRIGHTNESS to about 1/5 (max = 255) changed to 80 for entire strip to work
+  }
+  void loop() {
+    VL53L0X_RangingMeasurementData_t measure;
+  
+    Serial.print("Reading a measurement... ");
+    lox.rangingTest(&measure, false);  // pass in 'true' to get debug data printout!
+  
+    if (measure.RangeStatus != 4) {  // phase failures have incorrect data
+                                     //measure.RangeMilliMeter is the number coming out of the time of flight
+      Serial.print("Distance (mm): ");
+      Serial.println(measure.RangeMilliMeter);
+    } else {
+      Serial.println(" out of range ");
+    }
+  
+    //   // delay(100);
+    // Fill along the length of the strip in various colors...
+    strip.clear();  //   Set all pixels in RAM to 0 (off), with the color
+    //next line lights up the LED number "measure.RangeMilliMeter"
+    strip.setPixelColor(measure.RangeMilliMeter, strip.Color(200, 0, 0, 100));
+    strip.show();  //  Update strip to match
+  
+    //colorWipe(strip.Color(  0, 255,   0), 50); // Green
+    // colorWipe(strip.Color(  0,   0, 255), 50); // Blue
+    colorWipeRainbow(50); 
+  
+    // Do a theater marquee effect in various colors...
+    //theaterChase(strip.Color(127, 127, 127), 50); // White, half brightness
+    //theaterChase(strip.Color(127,   0,   0), 50); // Red, half brightness
+    //theaterChase(strip.Color(  0,   0, 127), 50); // Blue, half brightness
+  
+    //rainbow(10);             // Flowing rainbow cycle along the whole strip
+    //theaterChaseRainbow(60);  // Rainbow-enhanced theaterChase variant //changed to 80 for entire strip to work
+  }
+  
+  // Some functions of our own for creating animated effects -----------------
+  
+  // Fill strip pixels one after another with a color. Strip is NOT cleared
+  // first; anything there will be covered pixel by pixel. Pass in color
+  // (as a single 'packed' 32-bit value, which you can get by calling
+  // strip.Color(red, green, blue) as shown in the loop() function above),
+  // and a delay time (in milliseconds) between pixels.
+  void colorWipe(uint32_t color, int wait) {
+    for (int i = 0; i < strip.numPixels(); i++) {  // For each pixel in strip...
+      strip.setPixelColor(i, color);               //  Set pixel's color (in RAM)
+      strip.show();                                //  Update strip to match
+      delay(wait);                                 //  Pause for a moment
+    }
+  }
+  void colorWipeRainbow(int wait) {
+    for (int i = 0; i < strip.numPixels(); i++) {
+      int hue = i * 65536L / strip.numPixels();
+      uint32_t color = strip.gamma32(strip.ColorHSV(hue));
+      strip.setPixelColor(i, color);
+      strip.show();
+      delay(wait);
+    }
+  }
+  
+  
+  //Theater-marquee-style chasing lights. Pass in a color (32-bit value,
+  // a la strip.Color(r,g,b) as mentioned above), and a delay time (in ms)
+  // between frames.
+  
+  
+  void theaterChaseRainbow(int wait) {
+    unsigned long now = millis();
+  
+    // Only update the animation when enough time has passed
+    // This replaces delay(wait)
+    if (now - lastTheaterUpdate >= wait) {
+      lastTheaterUpdate = now;
+  
+      strip.clear();
+  
+      // 'c' counts up from 'b' to end of strip in increments of 3
+      for (int c = tcr_b; c < strip.numPixels(); c += 3) {
+        int hue = firstPixelHue + c * 65536L / strip.numPixels();
+        uint32_t color = strip.gamma32(strip.ColorHSV(hue));
+        strip.setPixelColor(c, color);
+      }
+  
+      strip.show();
+  
+      // Advance hue for next frame
+      firstPixelHue += 65536 / 90;
+  
+      // Advance b (0 → 1 → 2 → back to 0)
+      tcr_b++;
+      if (tcr_b >= 3) {
+        tcr_b = 0;
+        tcr_a++;  // one full b cycle = one repeat
+      }
+  
+      // After 30 repeats, reset everything
+      if (tcr_a >= 30) {
+        tcr_a = 0;
+        tcr_b = 0;
+        firstPixelHue = 0;
+      }
+    }
+  }
+  
+  
+  
+  // loop() function -- runs repeatedly as long as board is on ---------------
+  ```
+
+- **What changed:** No files changed; reviewed the original sketch with Lucia to explain why only some LEDs light up.
+- **Commit message:** Log prompt 12 (review of the original sketch)
