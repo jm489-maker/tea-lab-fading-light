@@ -6,13 +6,13 @@
 // When they step away, the light slowly comes back.
 //
 // Hardware: Arduino Nano 33 IoT, VL53L0X distance sensor (SDA = A4, SCL = A5),
-// WS2812E LED strip on pin 6 through a 220 ohm resistor, 5V adapter for the strip.
+// WS2812B LED strip on pin 5 through a 220 ohm resistor, 5V Voltaic V25 battery for the strip
 
 #include <Adafruit_NeoPixel.h>
 #include "Adafruit_VL53L0X.h"
 
 // ---------------- Settings you can tune ----------------
-#define LED_PIN     6
+#define LED_PIN     5  
 #define LED_COUNT   80
 
 const uint8_t MAX_BRIGHTNESS = 80;      // brightest the sign ever gets (0-255)
