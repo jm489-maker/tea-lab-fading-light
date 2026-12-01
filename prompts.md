@@ -366,3 +366,16 @@ Every prompt given to an AI tool for this project, in order, word for word.
 
 - **What changed:** No files changed; shared the fixed presence_chase sketch and steps for checking the rewiring.
 - **Commit message:** Log prompt 13 (share fixed sketch)
+
+## 14
+
+- **Date:** 2026-11-30
+- **Tool:** Claude Code
+- **Prompt:**
+
+  ```
+  In this project folder, run git status and git log and show me the results. Tell me which commits exist only locally and have not been pushed to GitHub. If the repo has no remote set up, say so. Don't change or delete anything yet. Then push my commits to the GitHub repo at jm489-maker/tea-lab-fading-light, and confirm that prompts.md and the sketch file are in the repo.
+  ```
+
+- **What changed:** No code changed; showed git status and log, then pushed all local commits to GitHub at the owner's request.
+- **Commit message:** Log prompt 14 (push to GitHub)
