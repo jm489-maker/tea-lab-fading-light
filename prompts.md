@@ -420,3 +420,16 @@ Every prompt given to an AI tool for this project, in order, word for word.
 
 - **What changed:** Owner confirmed their Intro to Python professor allows AI-written code, so CLAUDE.md was updated and a CircuitPython port of the Fading Light sign was added in fading_light_circuitpython/code.py; the C++ sketch is unchanged.
 - **Commit messages:** "Log prompt 15 and note professor allows AI-written Python"; "Add CircuitPython port of Fading Light"
+
+## 16
+
+- **Date:** 2026-12-05
+- **Tool:** Claude Code
+- **Prompt:**
+
+  ```
+  Change LOWEST_LEVEL in fading_light_circuitpython/code.py to 0.25 so the faintest light is still visible from across the room. Keep the glow amber at the floor, not red. Make it a small commit and add this prompt to prompts.md. Do not push.
+  ```
+
+- **What changed:** Set LOWEST_LEVEL to 0.25 and added a MIN_GLOW floor to the gamma curve so the dimmest light keeps all three colour channels on and stays amber.
+- **Commit message:** Raise the light floor to 0.25 and keep it amber

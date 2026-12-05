@@ -4,7 +4,7 @@
 # so the sign runs on its own battery with no laptop attached.
 #
 # The beaker glows when nobody is near. As someone walks closer than 100 cm,
-# the light degrades smoothly, down to a 10 percent floor at 30 cm and closer.
+# the light degrades smoothly, down to a 25 percent floor at 30 cm and closer.
 # It falls quickly as someone approaches and recovers slowly when they leave.
 # No glitches, no blackouts, no random sparks. The light never turns fully off.
 #
@@ -31,14 +31,15 @@ BASE_COLOR = (255, 140, 40)   # warm tea amber
 GAMMA = 2.6                   # gamma correction curve (lower = brighter dim end)
 
 FAR_CM = 100              # farther than this: full steady glow
-NEAR_CM = 30              # this close or closer: the 10 percent floor
+NEAR_CM = 30              # this close or closer: the LOWEST_LEVEL floor
 OUT_OF_RANGE_CM = 200     # readings over this count as nobody there
 NOISE_CM = 3              # readings under this are sensor noise, ignored
 
 SMOOTHING = 0.3           # move this fraction of the way toward each new reading
 FADE_SPEED = 0.08         # most the level can drop per frame (fast)
 RECOVER_SPEED = 0.01      # most the level can rise per frame (slow, about 4 s)
-LOWEST_LEVEL = 0.10       # dimmest the glow ever gets (0 to 1)
+LOWEST_LEVEL = 0.25       # dimmest the glow ever gets (0 to 1)
+MIN_GLOW = 0.06           # gamma floor: keeps red, green and blue all lit, so the dimmest light stays amber
 
 FRAME_SECONDS = 0.04      # about 25 frames (and sensor readings) a second
 PRINT_SECONDS = 0.25      # how often to print distance and level
@@ -60,15 +61,16 @@ def glow_color(brightness):
     """Amber scaled by brightness (0 to 1), gamma corrected. Never fully off.
 
     Gamma is applied to the brightness first, then the amber is scaled to
-    MAX_BRIGHTNESS, so full glow is (80, 44, 12) and fades look even to the eye.
+    MAX_BRIGHTNESS, so full glow is (80, 44, 13) and fades look even to the eye.
+    MIN_GLOW lifts the bottom of the curve so dim values keep all three
+    channels on (amber, not red) and the light never turns fully off.
     """
     corrected = GAMMA_TABLE[int(brightness * 255)] / 255
+    corrected = MIN_GLOW + (1.0 - MIN_GLOW) * corrected
     scale = corrected * MAX_BRIGHTNESS / 255
     r = int(BASE_COLOR[0] * scale + 0.5)
     g = int(BASE_COLOR[1] * scale + 0.5)
     b = int(BASE_COLOR[2] * scale + 0.5)
-    if r == 0:
-        r = 1  # very dim values round to 0; keep a faint red ember
     return (r, g, b)
 
 
