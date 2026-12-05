@@ -13,3 +13,5 @@ Before acting on any prompt in this repo, add an entry to `prompts.md`:
 ## Coursework note
 
 This is a final project for two classes, Useless Machines and Intro to Python. When the animation moves to Python, the Python script is the owner's own work: coach, explain and review, but don't write it for them unless they say their professor allows it.
+
+On 2026-12-05 the owner said their Intro to Python professor allows AI-written code, so Claude Code may write the Python version.

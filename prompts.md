@@ -379,3 +379,44 @@ Every prompt given to an AI tool for this project, in order, word for word.
 
 - **What changed:** No code changed; showed git status and log, then pushed all local commits to GitHub at the owner's request.
 - **Commit message:** Log prompt 14 (push to GitHub)
+
+## 15
+
+- **Date:** 2026-12-05
+- **Tool:** Claude Code
+- **Prompt:**
+
+  ```
+  Port the sign logic in fading_light/fading_light.ino to CircuitPython for the Arduino Nano 33 IoT, so the sign runs on its own battery with no laptop attached. Put it in a new folder, fading_light_circuitpython/code.py. Do not change the existing C++ sketch.
+
+  Hardware
+  - VL53L0X time of flight sensor on I2C (SDA A4, SCL A5).
+  - WS2812B strip data on D5 through a 220 ohm resistor.
+  - The strip is powered separately from the Voltaic battery.
+  - Verify the correct board pin names for CircuitPython before using them.
+
+  Libraries
+  - adafruit_vl53l0x and neopixel. The VL53L0X library returns distance in centimeters.
+
+  Behavior
+  - Read distance about 25 times a second. Smooth it by moving 30 percent of the way toward each new reading.
+  - Treat a failed or out of range reading (over 200 cm) as far away. Ignore readings under 3 cm as noise.
+  - Beyond 100 cm: full steady glow.
+  - Between 100 cm and 30 cm: the light degrades smoothly as the person approaches, down to a floor of 10 percent brightness at 30 cm and closer.
+  - No glitch, no blackout, no random sparks. The light never turns fully off.
+  - Optional: thin the light by lighting fewer pixels in a simple pattern, like a low resolution image. Keep it subtle and switchable with one constant.
+  - Brightness falls quickly when someone approaches (up to 0.08 per frame) and recovers slowly when they leave (0.01 per frame, about 4 seconds).
+  - Color: amber (255, 140, 40), scaled by brightness, with gamma correction through a small lookup table. MAX_BRIGHTNESS is 80 of 255.
+  - LED_COUNT is 80, as a constant. I will confirm it against the real strip.
+  - If the sensor fails at startup, light pixel 0 red and stop.
+  - Print distance and level to serial about every 250 ms. No other logging.
+  - Put every tunable number in named constants at the top of the file.
+
+  Process
+  - Follow CLAUDE.md in the repo.
+  - Make small commits and add each prompt to prompts.md.
+  - Do not push. I will push.
+  ```
+
+- **What changed:** Owner confirmed their Intro to Python professor allows AI-written code, so CLAUDE.md was updated and a CircuitPython port of the Fading Light sign was added in fading_light_circuitpython/code.py; the C++ sketch is unchanged.
+- **Commit messages:** "Log prompt 15 and note professor allows AI-written Python"; "Add CircuitPython port of Fading Light"
