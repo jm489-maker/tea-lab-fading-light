@@ -16,7 +16,7 @@
 #include "Adafruit_VL53L0X.h"
 
 // ---------------- Settings you can tune ----------------
-#define LED_PIN     6
+#define LED_PIN     5
 #define LED_COUNT   80     // number of pixels in the chase
 #define BRIGHTNESS  60     // 0-255. Lower if the strip browns out / resets at full white.
 

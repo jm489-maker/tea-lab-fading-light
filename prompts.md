@@ -585,5 +585,34 @@ Every prompt given to an AI tool for this project, in order, word for word.
   Improvement round 5: add plain language comments to fading_light_circuitpython/code.py for a reader who is learning Python. Explain global, the gamma lookup table, and the smoothing math in a sentence or two each. Do not change any behavior. After the edit, run the simulation and the tests and show me they still pass. Log this prompt in prompts.md first, then commit, show me git status and the commit, and wait for my yes before pushing. No force push.
   ```
 
+- **Follow-up replies during this prompt:**
+
+  ```
+  Yes, push 5a2e3f8 to origin main. No force push. Show me the output and git status.
+  ```
+
 - **What changed:** Added plain-language comments to fading_light_circuitpython/code.py explaining global, the gamma lookup table and the smoothing math; no behaviour changed.
 - **Commit message:** Explain global, gamma and smoothing in code.py comments
+
+## 23
+
+- **Date:** 2026-12-06
+- **Tool:** Claude Code
+- **Prompt:** (one pasted message; its first line is the push approval for prompt 22, also logged there)
+
+  ~~~
+  ```
+  Yes, push 5a2e3f8 to origin main. No force push. Show me the output and git status.
+  ```
+
+  That will make 8 rounds. The last one for nine is the `presence_chase.ino` pin fix. Here is the prompt:
+
+  ```
+  Improvement round 6: change LED_PIN from 6 to 5 in presence_chase.ino so it matches the current wiring. Change nothing else in that file. Log this prompt in prompts.md first, then commit, show me git status and the commit, and wait for my yes before pushing. No force push.
+  ```
+
+  Make sure the pin number is right before you say yes to that one. Pin 5 matches what you told me, since you wired D5 yourself.
+  ~~~
+
+- **What changed:** In presence_chase/presence_chase.ino, changed LED_PIN from 6 to 5 to match the current wiring; nothing else in that file changed.
+- **Commit message:** Set presence_chase LED_PIN to 5 to match the wiring
