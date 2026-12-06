@@ -9,7 +9,9 @@ An interactive LED sign shaped like a beaker. A distance sensor changes the ligh
 | Under 30 cm | Glitches: dead pixels, colour sparks, torn blocks, brief blackouts |
 | Stepping away | Slowly comes back, about 4 seconds from dim to full |
 
-The nearer you get, the less light you get. Final project for Useless Machines and Intro to Python. The behaviour runs as an Arduino sketch for now and will later be rewritten in Python.
+The nearer you get, the less light you get. Final project for Useless Machines and Intro to Python. The sign runs from the Arduino sketch. A CircuitPython port is in `fading_light_circuitpython/code.py`; it was only tested in a simulation on a computer and has not run on the board.
+
+For the full project description, see [PROJECT.md](PROJECT.md).
 
 ## Files
 
@@ -23,7 +25,7 @@ The nearer you get, the less light you get. Final project for Useless Machines a
 
 - Arduino Nano 33 IoT
 - Adafruit VL53L0X time-of-flight distance sensor (I2C: SDA on A4, SCL on A5)
-- WS2812E LED strip, 5V, 80 pixels used, data on pin 6 through a 220 Ω resistor
+- WS2812E LED strip, 5V, 80 pixels used, data on pin 5 through a 220 Ω resistor
 - 5V power adapter for the strip, with a 1000 µF capacitor across + and −
 - The strip, the Arduino and the sensor share one ground
 

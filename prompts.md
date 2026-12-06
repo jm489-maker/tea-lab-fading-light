@@ -509,5 +509,24 @@ Every prompt given to an AI tool for this project, in order, word for word.
   Improvement round 1: update wiring-record.md. Change the LED data pin from D6 to D5, and the power source from the wall adapter to the Voltaic V25 battery. Change only those two facts. If anything else in the file looks outdated, list it for me and ask. Do not guess. Log this prompt in prompts.md first, then commit, then show me git status and the commit and wait for my yes before pushing. No force push.
   ```
 
+- **Follow-up replies during this prompt:**
+
+  ```
+  Yes, push 4a840bc to origin main. No force push. Then show me the output and git status.
+  ```
+
 - **What changed:** In wiring-record.md, changed the LED data pin from D6 to D5 and the strip's power source from the wall adapter to the Voltaic V25 battery.
 - **Commit message:** Update wiring record to data pin D5 and the Voltaic V25 battery
+
+## 19
+
+- **Date:** 2026-12-06
+- **Tool:** Claude Code
+- **Prompt:**
+
+  ```
+  Improvement round 2: fix README.md. Change the pin from 6 to 5. Replace the line saying it will later be rewritten in Python with a short, honest statement that a CircuitPython port exists in fading_light_circuitpython/code.py, was only tested in a simulation, and has not run on the board. Add a link to PROJECT.md. Change nothing else, and do not guess about hardware. Log this prompt in prompts.md first, including my follow-up replies that are still uncommitted. Then commit, show me git status and the commit, and wait for my yes before pushing. No force push.
+  ```
+
+- **What changed:** In README.md, changed the data pin from 6 to 5, replaced the "will later be rewritten in Python" sentence with an honest note about the simulated-only CircuitPython port, and linked PROJECT.md.
+- **Commit message:** Update README: data pin 5, CircuitPython port note, link to PROJECT.md
