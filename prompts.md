@@ -484,5 +484,9 @@ Every prompt given to an AI tool for this project, in order, word for word.
   Yes, go on to step 5. Commit in small steps with clear messages. Before pushing, run git fetch and tell me whether GitHub has commits my copy doesn't. If so, stop and show me before merging or pulling. Never force push. Then show me git status and the list of commits to be pushed, and wait for my yes before running git push.
   ```
 
+  ```
+  Use a merge, not a rebase. Run git merge origin/main (or the branch name if it is different). Do not force push. If there are any conflicts, stop and show me. When it is done, show me git status and git log --oneline to confirm commit 1dd044e is included, then wait for my yes before pushing.
+  ```
+
 - **What changed:** Added PROJECT.md, a full project description with an honest account of the December 5 board failure and a clear note that the Python port was only simulated, and let CLAUDE.md allow a push for this task after the owner's yes.
-- **Commit messages:** "Add PROJECT.md describing the project and the board failure"; "Allow a reviewed push for the documentation task"
+- **Commit messages:** "Add PROJECT.md describing the project and the board failure"; "Allow a reviewed push for the documentation task"; "Log follow-up replies to prompt 17"; "Merge remote-tracking branch 'origin/main'"
