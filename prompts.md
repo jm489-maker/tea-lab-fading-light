@@ -626,3 +626,31 @@ Every prompt given to an AI tool for this project, in order, word for word.
 
 - **What changed:** In presence_chase/presence_chase.ino, changed LED_PIN from 6 to 5 to match the current wiring; nothing else in that file changed.
 - **Commit messages:** "Set presence_chase LED_PIN to 5 to match the wiring"; "Log the last follow-up replies to prompt 23" (prompt log only, not a change round)
+
+## 24
+
+- **Date:** 2026-12-06
+- **Tool:** Claude Code
+- **Prompt:**
+
+  ```
+  Round 10: update the hardware documentation (README.md, wiring-record.md, PROJECT.md). Do not guess anything I haven't told you. Where a detail is unknown, write "to confirm" and list it. Do not change any code files.
+
+  Confirmed today, Dec 6:
+  - I bought two new Arduino Nano 33 IoT boards with headers. One is seated on the screw terminal board; the other is a spare.
+  - The new board is recognized by my Mac (System Information shows Arduino NANO 33 IoT) and takes uploads through Arduino IDE 2.3.11 only. No CircuitPython, bossac or Burn Bootloader.
+  - I uploaded a test sketch (ASCIITable), then fading_light.ino (the Arduino C++ version, LED_PIN 5, LED_COUNT 80) to the new board. Both uploads reported Verify successful.
+  - Libraries installed in the Arduino IDE: Adafruit NeoPixel 1.15.6 and Adafruit VL53L0X 1.2.5.
+  - Sensor wiring works: the VL53L0X answers on 3.3V, GND, A4 (SDA) and A5 (SCL), and the Serial Monitor at 115200 baud shows distance readings that follow my hand (readings around 200 mm showed level 0.10 and GLITCH).
+  - The LED strip and the Voltaic V25 battery were NOT connected, so the strip is not tested yet.
+  - The two original boards are still unresponsive after my CircuitPython install attempt. The cause is not confirmed.
+
+  Please do this:
+  1. README.md: replace "5V power adapter" with the Voltaic V25 battery. Set strip type (WS2812B vs WS2812E) and LED count to "to confirm".
+  2. wiring-record.md: add a Hardware status section with the confirmed items above, and list as "to confirm": breadboard row for D5, how the battery connects, V25 output rating, how the strip is powered (the comment in code.py says powered separately from the Voltaic battery, sharing ground), strip type, LED count.
+  3. PROJECT.md: remove the dash from the title (use "Tea Lab: Fading Light, project description"). Check that its description of the boards matches the README and wiring record. Do not change the course name; I will tell you the exact CS 0001 title.
+  4. Log this prompt in prompts.md, commit, then show me git status and the commit. Do not push. Ask me first.
+  ```
+
+- **What changed:** Updated README.md, wiring-record.md and PROJECT.md with the confirmed December 6 hardware status (new board, uploads, libraries, sensor), the Voltaic V25 battery, and a to-confirm list for unknown details; retitled PROJECT.md without the dash; no code files changed.
+- **Commit message:** Document the new board's hardware status and open questions

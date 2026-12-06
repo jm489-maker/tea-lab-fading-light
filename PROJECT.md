@@ -1,4 +1,4 @@
-# Tea Lab: Fading Light — project description
+# Tea Lab: Fading Light, project description
 
 Final project for **Useless Machines** and **CS 0001 Intro to Python** (Prof. Matthew Zeidenberg), due December 14, 2026.
 
@@ -17,24 +17,24 @@ It is a "useless machine": the one thing that makes people want to come closer, 
 
 ## Hardware
 
-- Arduino Nano 33 IoT (3.3V logic, native USB)
+- Arduino Nano 33 IoT (3.3V logic, native USB). A new board, bought December 6, seated on a screw terminal board, with a second new board as a spare
 - Adafruit VL53L0X time-of-flight distance sensor on I2C: SDA on A4, SCL on A5
-- WS2812B LED strip, 5V, 80 pixels used, data on **D5** through a 220 Ω resistor
+- LED strip, 5V, data on **D5** through a 220 Ω resistor. Strip type (WS2812B or WS2812E): to confirm. LED count: to confirm (the code uses 80)
 - 1000 µF capacitor across the strip's + and −
-- Power for the strip: 5V (the breadboard build used a 36 W adapter set to 5V; the current plan is a Voltaic V25 battery)
+- Power for the strip: Voltaic V25 battery (how it connects and its output rating: to confirm). The earlier breadboard build used a 36 W adapter set to 5V
 - The strip, the Arduino and the sensor share one ground
 
-`wiring-record.md` is the wire-by-wire record of the breadboard build. It was written when data was on D6; the data pin is now D5 in both programs.
+`wiring-record.md` is the wire-by-wire record of the breadboard build, now updated to data pin D5 and the battery. Its Hardware status section lists what has been confirmed on the new board and what is still to confirm.
 
 ## The two versions
 
 ### 1. Arduino sketch (C++): `fading_light/fading_light.ino`
 
-This is the version that has run on the real board and the real strip. It reads the sensor about 25 times a second, smooths the reading, and sets the light level. All tunable numbers are constants at the top of the file.
+This is the version that has run on real hardware. In November it ran on the original board with the strip (data on D6 then). On December 6 it was uploaded to the new board (Verify successful) and the sensor readings were checked; the strip has not been tested on the new board yet. It reads the sensor about 25 times a second, smooths the reading, and sets the light level. All tunable numbers are constants at the top of the file.
 
 **How to run it**
 
-1. In the Arduino IDE, install the libraries **Adafruit NeoPixel** and **Adafruit_VL53L0X** (accept all dependencies).
+1. In the Arduino IDE (2.3.11 was used), install the libraries **Adafruit NeoPixel** (1.15.6) and **Adafruit VL53L0X** (1.2.5), accepting all dependencies.
 2. Plug in the Arduino over USB and choose **Arduino NANO 33 IoT** in Select Board.
 3. Open `fading_light/fading_light.ino`, click Verify, then Upload.
 4. Open the Serial Monitor at 115200 baud to see the distance and light level.
@@ -66,7 +66,7 @@ I tried to install CircuitPython on the Nano 33 IoT so the Python port could run
 
 **Cause: not confirmed.** My best explanation is that the erase wiped or damaged the bootloader, the small program that lets the board receive new code over USB. Without it, the Mac cannot see the board.
 
-**What I am doing now:** I am not using CircuitPython for the final sign. I will buy a new Nano 33 IoT and run the sign from the Arduino sketch, uploaded from the Arduino IDE. All my code was already safe on GitHub, so no work was lost.
+**What I did next:** I am not using CircuitPython for the final sign. On December 6 I bought two new Nano 33 IoT boards. The new board is recognized by my Mac and takes uploads from the Arduino IDE only (no CircuitPython, bossac or Burn Bootloader). I uploaded a test sketch and then `fading_light.ino`, and the sensor readings follow my hand in the Serial Monitor. The strip and battery have not been connected to the new board yet. The two original boards are still unresponsive. All my code was already safe on GitHub, so no work was lost.
 
 **What I learned**
 

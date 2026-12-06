@@ -1,5 +1,26 @@
 # Beaker LED project: wiring record
 
+## Hardware status (December 6, 2026)
+
+### Confirmed
+
+- Two new Arduino Nano 33 IoT boards with headers were bought. One is seated on the screw terminal board; the other is a spare.
+- The new board is recognized by the Mac (System Information shows Arduino NANO 33 IoT) and takes uploads through Arduino IDE 2.3.11 only. No CircuitPython, bossac or Burn Bootloader has been used on it.
+- A test sketch (ASCIITable) and then `fading_light.ino` (the Arduino C++ version, `LED_PIN 5`, `LED_COUNT 80`) were uploaded to the new board. Both uploads reported Verify successful.
+- Libraries installed in the Arduino IDE: Adafruit NeoPixel 1.15.6 and Adafruit VL53L0X 1.2.5.
+- Sensor wiring works: the VL53L0X answers on 3.3V, GND, A4 (SDA) and A5 (SCL). The Serial Monitor at 115200 baud shows distance readings that follow a hand (readings around 200 mm showed level 0.10 and GLITCH).
+- The LED strip and the Voltaic V25 battery were **not** connected, so the strip is not tested on the new board yet.
+- The two original boards are still unresponsive after the CircuitPython install attempt. The cause is not confirmed.
+
+### To confirm
+
+- **Row for D5:** which row the D5 pin and the data resistor are in. The rows and columns in the tables below were recorded on the breadboard build; whether they still apply with the screw terminal board is also to confirm.
+- **How the battery connects** to the strip (the Parts and Power tables below still describe the barrel jack, screw terminals and lever connectors from the adapter build).
+- **V25 output rating:** whether it can supply what the strip draws.
+- **How the strip is powered:** the comment in `code.py` says the strip is powered separately from the Voltaic battery, sharing ground.
+- **Strip type:** WS2812B or WS2812E. The Parts table below says WS2812E; the comment in `fading_light.ino` says WS2812B.
+- **LED count:** the code uses 80.
+
 ## Parts
 
 | Part | Details |

@@ -25,8 +25,8 @@ For the full project description, see [PROJECT.md](PROJECT.md).
 
 - Arduino Nano 33 IoT
 - Adafruit VL53L0X time-of-flight distance sensor (I2C: SDA on A4, SCL on A5)
-- WS2812E LED strip, 5V, 80 pixels used, data on pin 5 through a 220 Ω resistor
-- 5V power adapter for the strip, with a 1000 µF capacitor across + and −
+- LED strip, 5V, data on pin 5 through a 220 Ω resistor. Strip type (WS2812B or WS2812E): to confirm. LED count: to confirm (the code uses 80)
+- Voltaic V25 battery for the strip (how it connects: to confirm), with a 1000 µF capacitor across + and −
 - The strip, the Arduino and the sensor share one ground
 
 See `wiring-record.md` for the full wiring.
@@ -37,9 +37,9 @@ See `wiring-record.md` for the full wiring.
 2. Plug in the Arduino over USB, and choose **Arduino NANO 33 IoT** in Select Board.
 3. Open `fading_light/fading_light.ino`, click Verify, then Upload.
 4. Open the Serial Monitor at 115200 baud to see the distance and light level.
-5. Check the adapter is set to 5V, then plug it in to power the strip.
+5. Connect the Voltaic V25 battery to power the strip (how it connects: to confirm).
 
-To shut down: unplug the adapter first, then the USB.
+To shut down: disconnect the battery first, then the USB.
 
 ## Tuning
 
