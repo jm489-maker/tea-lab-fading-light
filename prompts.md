@@ -614,5 +614,15 @@ Every prompt given to an AI tool for this project, in order, word for word.
   Make sure the pin number is right before you say yes to that one. Pin 5 matches what you told me, since you wired D5 yourself.
   ~~~
 
+- **Follow-up replies during this prompt:**
+
+  ```
+  Yes, push 7d0967b to origin main. No force push. Show me the output and git status.
+  ```
+
+  ```
+  Yes. Commit the prompts.md change with the reply for this one included, and don't count it as a tenth round. Then show me the commit and git status, and ask me before pushing.
+  ```
+
 - **What changed:** In presence_chase/presence_chase.ino, changed LED_PIN from 6 to 5 to match the current wiring; nothing else in that file changed.
-- **Commit message:** Set presence_chase LED_PIN to 5 to match the wiring
+- **Commit messages:** "Set presence_chase LED_PIN to 5 to match the wiring"; "Log the last follow-up replies to prompt 23" (prompt log only, not a change round)
