@@ -488,5 +488,26 @@ Every prompt given to an AI tool for this project, in order, word for word.
   Use a merge, not a rebase. Run git merge origin/main (or the branch name if it is different). Do not force push. If there are any conflicts, stop and show me. When it is done, show me git status and git log --oneline to confirm commit 1dd044e is included, then wait for my yes before pushing.
   ```
 
+  ```
+  Yes, push. First confirm in one line that you checked .gitignore and that none of the 7 commits contain tokens, keys, or personal files. Then run git push origin main (no force). Show me the output, then go on to step 6.
+  ```
+
+  ```
+  Go to step 7 first. Tell me the shareable link options and what I should send the professor. Do not enable anything or change any files.
+  ```
+
 - **What changed:** Added PROJECT.md, a full project description with an honest account of the December 5 board failure and a clear note that the Python port was only simulated, and let CLAUDE.md allow a push for this task after the owner's yes.
 - **Commit messages:** "Add PROJECT.md describing the project and the board failure"; "Allow a reviewed push for the documentation task"; "Log follow-up replies to prompt 17"; "Merge remote-tracking branch 'origin/main'"
+
+## 18
+
+- **Date:** 2026-12-06
+- **Tool:** Claude Code
+- **Prompt:**
+
+  ```
+  Improvement round 1: update wiring-record.md. Change the LED data pin from D6 to D5, and the power source from the wall adapter to the Voltaic V25 battery. Change only those two facts. If anything else in the file looks outdated, list it for me and ask. Do not guess. Log this prompt in prompts.md first, then commit, then show me git status and the commit and wait for my yes before pushing. No force push.
+  ```
+
+- **What changed:** In wiring-record.md, changed the LED data pin from D6 to D5 and the strip's power source from the wall adapter to the Voltaic V25 battery.
+- **Commit message:** Update wiring record to data pin D5 and the Voltaic V25 battery

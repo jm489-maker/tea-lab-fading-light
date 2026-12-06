@@ -7,7 +7,7 @@
 | Microcontroller | Arduino **Nano 33 IoT** (3.3V logic, built-in USB) |
 | LED strip | SEZO **WS2812E**, DC **5V**, 60 LEDs/m, 5 m (300 LEDs), 90 W max. Wires: **Red = VCC, White = GND, Green = DATA** |
 | Distance sensor | Adafruit VL53L0X time-of-flight (I2C) |
-| Power | Universal AC adapter, 36 W, dial set to **5V** |
+| Power | **Voltaic V25** battery, **5V** |
 | Power jack | Barrel jack to screw terminal: **+ top (red)**, **− bottom (black)** |
 | Capacitor | 1000 µF / 16 V across the jack's + and − (striped leg on −) |
 | Resistor | 220 Ω (red-red-brown-gold) on the data line |
@@ -33,7 +33,7 @@
 |---|---|---|---|---|
 | 9 | Strip DATA (green) | Strip → black plug → lever connector | Thin blue/green wire → **row 18, column i** | ✅ |
 | 10 | Resistor 220 Ω | **Row 18, column j** (red-band end) | **Row 7, column j** (gold-band end) | ✅ |
-| 11 | Arduino **D6** | Arduino pin in **row 7, column h** | Same row as the resistor (columns f–j are connected) | ✅ |
+| 11 | Arduino **D5** | Arduino pin in **row 7, column h** | Same row as the resistor (columns f–j are connected) | ✅ |
 | 12 | Short black jumper (Arduino GND) | **Row 14, column c**, the Arduino's left-side **GND** | Left rail **−** | ✅ |
 
 ## Distance sensor (Adafruit VL53L0X, I2C address 0x29, range about 30–1000 mm)
@@ -53,7 +53,7 @@
 | 1 | D13 | D12 |
 | 2 | **3V3** | D11 |
 | 3 | AREF | D10 |
-| 4–11 | A0–A7 (A4 = SDA in row 8, A5 = SCL in row 9) | D9, D8, D7, **D6 (row 7)**, D5, D4, D3, D2 |
+| 4–11 | A0–A7 (A4 = SDA in row 8, A5 = SCL in row 9) | D9, D8, D7, D6, **D5**, D4, D3, D2 |
 | 12 | VUSB (+5V) | GND |
 | 13 | RST | RST |
 | 14 | **GND** | RX |
@@ -63,17 +63,17 @@ Confirm against the labels printed on the board; this assumes the board's first 
 
 ## Still to document
 
-- Confirm nothing connects the adapter's 5V to either breadboard + rail
+- Confirm nothing connects the battery's 5V to either breadboard + rail
 
 ## Power for the Arduino
 
-Micro-USB cable into the Nano 33 IoT (from a laptop or USB power). The Arduino's 3.3V comes from USB; the LED strip's 5V comes only from the AC adapter. They share ground through the − rails and the GND lever connector.
+Micro-USB cable into the Nano 33 IoT (from a laptop or USB power). The Arduino's 3.3V comes from USB; the LED strip's 5V comes only from the Voltaic V25 battery. They share ground through the − rails and the GND lever connector.
 
 ## First power-on test
 
 1. Upload `presence_chase.ino` with the USB cable connected.
 2. Open the Serial Monitor at **115200 baud**. You should see "Ready - waiting for someone", then distance readings.
-3. Plug in the AC adapter (5V).
+3. Connect the Voltaic V25 battery (5V).
 4. Hold a hand about 30–60 cm in front of the sensor for a moment.
 
 | What you see | What it means |
@@ -87,10 +87,10 @@ Note: "a2" in this record means **breadboard row 2, column a**, not the Arduino'
 
 ## ⚠️ Do not power on until confirmed
 
-The two + rails are joined (jumper 8) and fed from the Arduino's 3V3 pin (jumper 8a). If the adapter's 5V reaches either + rail, 5V is pushed into the board's 3.3V pin and can destroy the Nano 33 IoT. The + rails must carry **3.3V from the Arduino only**. The adapter's 5V goes only to the LED strip, through the lever connector.
+The two + rails are joined (jumper 8) and fed from the Arduino's 3V3 pin (jumper 8a). If the battery's 5V reaches either + rail, 5V is pushed into the board's 3.3V pin and can destroy the Nano 33 IoT. The + rails must carry **3.3V from the Arduino only**. The battery's 5V goes only to the LED strip, through the lever connector.
 
 ## Notes
 
-- Code: `LED_COUNT 80`, `LED_PIN 6`, `NEO_GRB + NEO_KHZ800`, brightness 60.
+- Code: `LED_COUNT 80`, `LED_PIN 5`, `NEO_GRB + NEO_KHZ800`, brightness 60.
 - Only the pixels the code turns on draw much power. 80 pixels at brightness 60 draw about 1 A or less, well within the adapter.
 - If the strip doesn't light, or flickers, at 5V: the Nano 33 IoT sends a 3.3V data signal. Fixes are a **level shifter** (74AHCT125) or, for testing, the adapter at 4.5V.
