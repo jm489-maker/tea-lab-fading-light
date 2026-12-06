@@ -433,3 +433,56 @@ Every prompt given to an AI tool for this project, in order, word for word.
 
 - **What changed:** Set LOWEST_LEVEL to 0.25 and added a MIN_GLOW floor to the gamma curve so the dimmest light keeps all three colour channels on and stays amber.
 - **Commit message:** Raise the light floor to 0.25 and keep it amber
+
+## 17
+
+- **Date:** 2026-12-05
+- **Tool:** Claude Code
+- **Prompt:**
+
+  ```
+  Context for this session. Please read it, then follow the tasks below.
+
+  Project: Tea Lab: Fading Light, an interactive LED sign for Useless Machines and for CS 0001 (Prof. Matthew Zeidenberg, due December 14, 2026). Hardware: Arduino Nano 33 IoT, VL53L0X distance sensor, WS2812B LED strip. The original sign logic is the C++ sketch fading_light/fading_light.ino. With your help I wrote a Python (CircuitPython) port in fading_light_circuitpython/code.py. Prompts 15 and 16 in prompts.md cover the port and the brightness floor change (LOWEST_LEVEL 0.25, MIN_GLOW). Behavior was checked in a simulation. It has not run on the real board.
+
+  What happened tonight (December 5): I tried to install CircuitPython on the board with bossac from Homebrew. I ran bossac -p cu.usbmodem101 -e -w -v -R with the CircuitPython 10.3.2 .bin file, without an offset option. The erase finished, then the write failed at 0% with "SAM-BA operation failed". After that the board stopped appearing on my Mac. A second attempt failed the same way. A second Nano 33 IoT also stopped appearing. My best explanation is that the erase wiped the bootloader, but that is not confirmed. My code is safe on GitHub. I am not using CircuitPython any longer. I will buy a new Nano 33 IoT and run the sign from the Arduino sketch, uploaded from the Arduino IDE.
+
+  Goal: make sure my work is documented and pushed to GitHub so my professor can see a good faith effort to code in Python, following his steps. His steps: work in a repo, commit and push after each AI change (at least nine change, commit, push rounds), a markdown file that fully describes the project, a shareable URL, and an email to him with the URL, the GitHub link and all prompts. I will send the email myself.
+
+  Please do this, one step at a time, and stop to show me results before the next step:
+
+  1. Run git status, git log --oneline, and git remote -v. Tell me how many commits exist, which are pushed, and which are only local. Do not change anything yet.
+  2. Check prompts.md. Tell me how many prompts are logged and whether any are missing. Add this prompt as the next numbered entry. Do not make up or backdate any prompt or commit.
+  3. Write a project description in README.md (or PROJECT.md if README exists): what the sign does, the hardware, the sketch versus the Python port, how to run each, and an honest section on tonight's board failure and what I learned. Say clearly that the Python port was simulated and not run on the board.
+  4. Update CLAUDE.md: I am now allowing you to push to GitHub for this task, after showing me git status and the list of commits to be pushed and getting my yes. The rule that you do not push otherwise stays.
+  5. Commit in small steps with clear messages. Then, after I say yes, run git push.
+  6. Count the real change, commit and push rounds so far. If fewer than nine, list genuine small improvements we could make (for example comments in code.py, a simulation test, docs). Do not push empty or fake commits.
+  7. Tell me the shareable link options: the repo URL, and whether GitHub Pages is worth enabling. Do not enable anything without asking.
+
+  Do not push secrets, tokens, or personal files. Check .gitignore first. Do not email anyone.
+  ```
+
+- **Follow-up replies during this prompt:**
+
+  ```
+  Yes, step 2
+  ```
+
+  ```
+  Yes, step 3
+  ```
+
+  ```
+  I made commit 1dd044e (Change LED pin from 6 to 5) myself, so no prompts.md entry is needed. Go on to step 3, the project description. Show me the draft before you commit anything.
+  ```
+
+  ```
+  Yes, step 4
+  ```
+
+  ```
+  Yes, go on to step 5. Commit in small steps with clear messages. Before pushing, run git fetch and tell me whether GitHub has commits my copy doesn't. If so, stop and show me before merging or pulling. Never force push. Then show me git status and the list of commits to be pushed, and wait for my yes before running git push.
+  ```
+
+- **What changed:** Added PROJECT.md, a full project description with an honest account of the December 5 board failure and a clear note that the Python port was only simulated.
+- **Commit messages:** "Add PROJECT.md describing the project and the board failure"
