@@ -20,6 +20,8 @@ t =  3.64 s  distance cm: 31  level: 0.26  pixel 0: (7, 4, 1)  pixel 4: (5, 3, 1
 - `distance cm` and `level` are code.py's own print line.
 - `pixel 0` is a normal block of the strip and `pixel 4` a thinned block, as (red, green, blue).
 
+To run the tests (full glow, amber 0.25 floor, recovery within 4 s), run `python3 test_fading_light.py` in this folder; it prints PASS for each check.
+
 ## What it simulates
 
 `scenario.py` is a pretend person, one reading per frame at 25 frames a second:

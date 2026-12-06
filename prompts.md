@@ -547,5 +547,24 @@ Every prompt given to an AI tool for this project, in order, word for word.
   Improvement round 3: put the simulation in the repo so my professor can run the Python port on a laptop. Create fading_light_circuitpython/sim/ with the stand in board, neopixel and sensor modules and the walk in script, which are currently in a temporary folder. Add a short README in that folder explaining how to run it. Do not change code.py. Log this prompt in prompts.md first, then commit, show me git status and the commit, and wait for my yes before pushing. No force push.
   ```
 
+- **Follow-up replies during this prompt:**
+
+  ```
+  Yes, push 43329cb to origin main. No force push. Show me the output and git status.
+  ```
+
 - **What changed:** Added fading_light_circuitpython/sim/ with stand-in board, neopixel and VL53L0X modules, a pretend walk-in scenario, a runner script and a README, so the CircuitPython port can be run on a laptop; code.py is unchanged.
 - **Commit message:** Add a laptop simulation of the CircuitPython port
+
+## 21
+
+- **Date:** 2026-12-06
+- **Tool:** Claude Code
+- **Prompt:**
+
+  ```
+  Improvement round 4: add a short test file for the Python port, using only plain assert checks and no extra libraries. Check that the faintest light stays amber and the level never drops below 0.25, that full glow is (80, 44, 13) beyond 100 cm, and that the light recovers to full within about 4 seconds after someone steps back. Put the tests in fading_light_circuitpython/sim/ and add one line to the sim README on how to run them. Do not change code.py. Log this prompt in prompts.md first, then commit, show me git status and the commit, and wait for my yes before pushing. No force push.
+  ```
+
+- **What changed:** Added fading_light_circuitpython/sim/test_fading_light.py with plain assert checks for full glow, the amber 0.25 floor and recovery time, and a line in the sim README on how to run it; code.py is unchanged.
+- **Commit message:** Add plain assert tests for the CircuitPython port
