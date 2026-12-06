@@ -528,5 +528,24 @@ Every prompt given to an AI tool for this project, in order, word for word.
   Improvement round 2: fix README.md. Change the pin from 6 to 5. Replace the line saying it will later be rewritten in Python with a short, honest statement that a CircuitPython port exists in fading_light_circuitpython/code.py, was only tested in a simulation, and has not run on the board. Add a link to PROJECT.md. Change nothing else, and do not guess about hardware. Log this prompt in prompts.md first, including my follow-up replies that are still uncommitted. Then commit, show me git status and the commit, and wait for my yes before pushing. No force push.
   ```
 
+- **Follow-up replies during this prompt:**
+
+  ```
+  Yes, push 31f407e to origin main. No force push. Show me the output and git status.
+  ```
+
 - **What changed:** In README.md, changed the data pin from 6 to 5, replaced the "will later be rewritten in Python" sentence with an honest note about the simulated-only CircuitPython port, and linked PROJECT.md.
 - **Commit message:** Update README: data pin 5, CircuitPython port note, link to PROJECT.md
+
+## 20
+
+- **Date:** 2026-12-06
+- **Tool:** Claude Code
+- **Prompt:**
+
+  ```
+  Improvement round 3: put the simulation in the repo so my professor can run the Python port on a laptop. Create fading_light_circuitpython/sim/ with the stand in board, neopixel and sensor modules and the walk in script, which are currently in a temporary folder. Add a short README in that folder explaining how to run it. Do not change code.py. Log this prompt in prompts.md first, then commit, show me git status and the commit, and wait for my yes before pushing. No force push.
+  ```
+
+- **What changed:** Added fading_light_circuitpython/sim/ with stand-in board, neopixel and VL53L0X modules, a pretend walk-in scenario, a runner script and a README, so the CircuitPython port can be run on a laptop; code.py is unchanged.
+- **Commit message:** Add a laptop simulation of the CircuitPython port
