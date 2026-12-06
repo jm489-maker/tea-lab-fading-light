@@ -52,6 +52,11 @@ THIN_STRENGTH = 0.5       # how much the thinned blocks dim at the floor (0 to 1
 # --------------------------------------------------------
 
 # Gamma lookup table: 256 entries, built once at startup.
+# Our eyes are much more sensitive to changes in dim light than in bright light,
+# so a straight line from 0 to 255 looks like it jumps at the dark end. Raising
+# each value to the power GAMMA bends the line so the fade looks even. Working
+# that out takes time on a small board, so we calculate all 256 answers once
+# here and later just look them up: GAMMA_TABLE[i] is the corrected value for i.
 GAMMA_TABLE = bytearray(
     int(((i / 255) ** GAMMA) * 255 + 0.5) for i in range(256)
 )
@@ -98,6 +103,9 @@ last_print = time.monotonic()
 
 def read_distance():
     """Read the sensor once and move smoothed_cm toward the reading."""
+    # smoothed_cm is created outside this function. Without the word global,
+    # assigning to it here would make a new local variable that disappears when
+    # the function ends. With global, the function changes the shared one.
     global smoothed_cm
     try:
         cm = sensor.distance
@@ -107,12 +115,16 @@ def read_distance():
         cm = OUT_OF_RANGE_CM          # failed or out of range: nobody there
     elif cm < NOISE_CM:
         return                         # noise: keep the last value
+    # Smoothing: (cm - smoothed_cm) is the gap between the new reading and the
+    # value we had. We close only SMOOTHING (30 percent) of that gap each time,
+    # so one odd reading barely moves the light, but a real change wins within
+    # a few readings. For example, from 100 cm a reading of 50 moves us to 85.
     smoothed_cm += (cm - smoothed_cm) * SMOOTHING
 
 
 def update_level():
     """Move level toward its target: fast going down, slow coming back."""
-    global level
+    global level   # change the shared level, not a local copy (see read_distance)
     closeness = (FAR_CM - smoothed_cm) / (FAR_CM - NEAR_CM)
     closeness = min(max(closeness, 0.0), 1.0)   # 0 far away, 1 at NEAR_CM
     target = 1.0 - closeness * (1.0 - LOWEST_LEVEL)

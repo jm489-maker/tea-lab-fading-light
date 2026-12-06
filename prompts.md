@@ -566,5 +566,24 @@ Every prompt given to an AI tool for this project, in order, word for word.
   Improvement round 4: add a short test file for the Python port, using only plain assert checks and no extra libraries. Check that the faintest light stays amber and the level never drops below 0.25, that full glow is (80, 44, 13) beyond 100 cm, and that the light recovers to full within about 4 seconds after someone steps back. Put the tests in fading_light_circuitpython/sim/ and add one line to the sim README on how to run them. Do not change code.py. Log this prompt in prompts.md first, then commit, show me git status and the commit, and wait for my yes before pushing. No force push.
   ```
 
+- **Follow-up replies during this prompt:**
+
+  ```
+  Yes, push ce22198 to origin main. No force push. Show me the output and git status.
+  ```
+
 - **What changed:** Added fading_light_circuitpython/sim/test_fading_light.py with plain assert checks for full glow, the amber 0.25 floor and recovery time, and a line in the sim README on how to run it; code.py is unchanged.
 - **Commit message:** Add plain assert tests for the CircuitPython port
+
+## 22
+
+- **Date:** 2026-12-06
+- **Tool:** Claude Code
+- **Prompt:**
+
+  ```
+  Improvement round 5: add plain language comments to fading_light_circuitpython/code.py for a reader who is learning Python. Explain global, the gamma lookup table, and the smoothing math in a sentence or two each. Do not change any behavior. After the edit, run the simulation and the tests and show me they still pass. Log this prompt in prompts.md first, then commit, show me git status and the commit, and wait for my yes before pushing. No force push.
+  ```
+
+- **What changed:** Added plain-language comments to fading_light_circuitpython/code.py explaining global, the gamma lookup table and the smoothing math; no behaviour changed.
+- **Commit message:** Explain global, gamma and smoothing in code.py comments
